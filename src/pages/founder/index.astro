@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Philip Emmanuel',
+  jobTitle: 'Founder & Lead Digital Solutions Consultant',
+  worksFor: { '@id': 'https://philuxdigital.com/#organization' },
+  image: 'https://philuxdigital.com/images/founder-philip-emmanuel.webp',
+  url: 'https://philuxdigital.com/founder/',
+  sameAs: ['https://ng.linkedin.com/in/philuxdigital']
+};
+---
+<BaseLayout title="Philip Emmanuel | Founder of PHILUX DIGITAL" description="Meet Philip Emmanuel, founder of PHILUX DIGITAL in Port Harcourt, working across workflow automation, CRM, AI assistants and web development." schema={profileSchema}>
+  <section class="page-hero"><div class="site-container page-hero-inner"><Breadcrumbs items={[{ label: 'About', href: '/about/' }, { label: 'Meet the Founder' }]} /><span class="eyebrow"><i></i> Meet our founder</span><h1>Philip Emmanuel</h1><p>Founder & Lead Digital Solutions Consultant at PHILUX DIGITAL. Focused on practical automation, connected business systems and digital experiences.</p></div></section>
+  <section class="section"><div class="site-container founder-full">
+    <div class="founder-image-wrap"><img class="founder-image" src="/images/founder-philip-emmanuel.webp" alt="Portrait of Philip Emmanuel, founder of PHILUX DIGITAL" width="1400" height="1078" fetchpriority="high" /></div>
+    <div class="founder-bio"><span class="founder-kicker">Founder profile</span><h2 style="margin-top:10px">Building digital solutions with a practical mindset.</h2>
+      <p>Philip Emmanuel is the founder of PHILUX DIGITAL, a digital solutions agency based in Port Harcourt, Rivers State, Nigeria. He works across business automation, CRM systems, AI-enabled workflows, website development and lead operations.</p>
+      <p>His technical foundation includes a National Diploma in Computer Engineering Technology from Eastern Polytechnic. He also completed industrial training with Supreme Innovative Solutions LLC in its Information Technology Specialist Department, gaining early practical exposure to IT support and technology operations.</p>
+      <p>Over time, his work has expanded across WordPress development, customer and lead management processes, no-code and low-code automation, and the design of connected workflows. He is interested in using technology to address the operational details that often slow businesses down: scattered information, repetitive administration, manual follow-up and disconnected applications.</p>
+      <p>At PHILUX DIGITAL, his approach starts with the business process rather than the software. He believes a useful implementation should be understandable, tested, properly scoped and supported by a clear handover.</p>
+      <h2>Areas of focus</h2>
+      <div class="founder-tags"><span>AI & Workflow Automation</span><span>n8n</span><span>Make.com</span><span>Zapier</span><span>Airtable</span><span>CRM Implementation</span><span>GoHighLevel</span><span>WordPress</span><span>Lead Generation</span></div>
+      <h2>Selected professional learning</h2>
+      <div class="credential-list">
+        <div class="credential"><span class="credential-mark"><Icon name="layers" size={18} /></span><div><strong>Airtable Admin Certification</strong><small>Airtable · 2026</small></div></div>
+        <div class="credential"><span class="credential-mark"><Icon name="workflow" size={18} /></span><div><strong>n8n – Essentials: Your First Workflows</strong><small>n8n · 2026</small></div></div>
+        <div class="credential"><span class="credential-mark"><Icon name="spark" size={18} /></span><div><strong>AI Automation Master Class</strong><small>Koka Academy Ltd · 2026</small></div></div>
+      </div>
+      <h2>Connect with Philip</h2>
+      <p>For professional updates, project work and selected technical builds, connect through LinkedIn or explore the PHILUX DIGITAL portfolio.</p>
+      <div class="hero-actions"><a class="button button-primary" href="https://ng.linkedin.com/in/philuxdigital" target="_blank" rel="noopener noreferrer">LinkedIn profile <Icon name="arrow" size={15} /></a><a class="button button-secondary" href="https://philux-portfolio.lovable.app/" target="_blank" rel="noopener noreferrer">View portfolio <Icon name="arrow" size={15} /></a></div>
+      <p class="project-note" style="margin-top:24px">Professional background and credentials are presented as supplied by the founder and reflected in his professional profile. Individual project examples are identified separately on the Our Work page.</p>
+    </div>
+  </div></section>
+  <section class="section section-tight"><div class="site-container"><div class="cta-panel"><div class="cta-panel-copy"><span class="eyebrow"><i></i> Start a conversation</span><h2>Have a business process or digital project to improve?</h2><p>Share the challenge and let’s discuss what a practical solution could involve.</p></div><a class="button" href="/contact/">Start a Project <Icon name="arrow" size={15} /></a></div></div></section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { articles } from '../../data/articles';
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  dateModified: '2026-12-16',
+  datePublished: '2026-12-16',
+  author: { '@type': 'Organization', name: 'PHILUX DIGITAL', url: 'https://philuxdigital.com/about/' },
+  publisher: { '@id': 'https://philuxdigital.com/#organization' },
+  mainEntityOfPage: `https://philuxdigital.com/insights/${article.slug}/`
+};
+---
+<BaseLayout title={`${article.title} | PHILUX DIGITAL Insights`} description={article.description} ogType="article" schema={articleSchema}>
+  <section class="page-hero"><div class="site-container page-hero-inner"><Breadcrumbs items={[{ label: 'Insights', href: '/insights/' }, { label: article.title }]} /><span class="eyebrow"><i></i> {article.category}</span><h1>{article.title}</h1><p>{article.description}</p><div class="article-meta" style="margin-top:20px"><span>{article.readingTime}</span><span>·</span><span>Updated {article.updated}</span><span>·</span><span>PHILUX DIGITAL</span></div></div></section>
+  <section class="section"><article class="site-container article-body"><p class="article-intro">{article.intro}</p>{article.sections.map(section => <section><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map(bullet => <li>{bullet}</li>)}</ul>}</section>)}<div class="article-callout"><strong>Need help applying this in your business?</strong><br />PHILUX DIGITAL works with businesses in Nigeria and internationally on automation, CRM, AI assistants, websites and lead operations.</div><div class="hero-actions" style="margin-top:28px"><a class="button button-primary" href="/contact/">Discuss a project <Icon name="arrow" size={15} /></a><a class="button button-secondary" href="/insights/">More insights</a></div></article></section>
+</BaseLayout>

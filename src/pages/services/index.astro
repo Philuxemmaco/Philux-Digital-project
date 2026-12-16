@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { services, servicePillars } from '../../data/services';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'PHILUX DIGITAL Services',
+  itemListElement: services.map((service, index) => ({ '@type': 'ListItem', position: index + 1, name: service.title, url: `https://philuxdigital.com/services/${service.slug}/` }))
+};
+---
+<BaseLayout title="Digital Services in Nigeria | PHILUX DIGITAL" description="Explore AI workflow automation, CRM implementation, AI agents, website development and lead generation from PHILUX DIGITAL in Nigeria." schema={schema}>
+  <section class="page-hero"><div class="site-container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Services</span></nav>
+    <span class="eyebrow"><i></i> What we do</span>
+    <h1>Digital services built around your business needs.</h1>
+    <p>We combine automation, customer systems, AI, web development and lead operations to help businesses work more clearly and build a stronger digital foundation.</p>
+  </div></section>
+  <section class="section"><div class="site-container">
+    <SectionHeading eyebrow="Our service pillars" title="Three connected areas of digital support." text="The services are grouped around the kind of improvement your business needs, while each individual service page explains the specific work and deliverables." />
+    <div class="pillar-grid">
+      {servicePillars.map((pillar, index) => <article class="pillar-card"><span class="pillar-number">{pillar.number} / 03</span><div class="pillar-icon"><Icon name={index === 0 ? 'workflow' : index === 1 ? 'web' : 'target'} size={26} /></div><h3>{pillar.title}</h3><p>{pillar.description}</p><div class="pillar-links">{pillar.serviceSlugs.map(slug => { const s = services.find(x => x.slug === slug); return s && <a href={`/services/${s.slug}/`}>{s.title}</a>; })}</div></article>)}
+    </div>
+  </div></section>
+  <section class="section section-white"><div class="site-container">
+    <SectionHeading eyebrow="Service catalogue" title="Explore the work we can help you deliver." text="Each engagement is scoped to the tools, access, requirements and level of support involved. Select a service to see its capabilities, process and common questions." />
+    <div class="service-grid">{services.map(service => <ServiceCard service={service} />)}</div>
+  </div></section>
+  <section class="section"><div class="site-container"><div class="cta-panel"><div class="cta-panel-copy"><span class="eyebrow"><i></i> Not sure where to begin?</span><h2>Let’s identify the right first step.</h2><p>Share the challenge you’re trying to solve. We can discuss the requirements before recommending a scope.</p></div><a class="button" href="/contact/">Discuss your project <Icon name="arrow" size={16} /></a></div></div></section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { services } from '../../data/services';
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  serviceType: service.title,
+  description: service.description,
+  provider: { '@id': 'https://philuxdigital.com/#organization' },
+  areaServed: [{ '@type': 'Country', name: 'Nigeria' }, { '@type': 'Place', name: 'International clients' }],
+  url: `https://philuxdigital.com/services/${service.slug}/`
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))
+};
+---
+<BaseLayout title={`${service.title} | PHILUX DIGITAL`} description={service.description} schema={[serviceSchema, faqSchema]}>
+  <section class="page-hero"><div class="site-container page-hero-inner">
+    <Breadcrumbs items={[{ label: 'Services', href: '/services/' }, { label: service.title }]} />
+    <span class="eyebrow"><i></i> {service.eyebrow}</span>
+    <div class="service-detail-hero">
+      <div><h1>{service.title}</h1><p>{service.description}</p><div class="hero-actions"><a class="button button-primary" href="/contact/">Discuss this service <Icon name="arrow" size={15} /></a><a class="button button-secondary" href="/services/">All services</a></div></div>
+      <aside class="service-aside"><h3>This service may be a fit if you:</h3><ul>{service.idealFor.map(item => <li><Icon name="check" size={15} />{item}</li>)}</ul></aside>
+    </div>
+  </div></section>
+  <section class="section"><div class="site-container"><div class="section-heading"><span class="eyebrow"><i></i> Capabilities</span><h2>What the engagement can include.</h2><p>The exact deliverables depend on your requirements, existing tools and project scope. These are the common areas we can plan together.</p></div><div class="capability-grid">{service.capabilities.map(item => <article class="capability-card"><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
+  <section class="section section-white"><div class="site-container service-process-grid"><div><SectionHeading eyebrow="How we deliver" title="A considered path from discovery to handover." text="We keep the process visible so you understand what is being built, what needs to be provided and how the result will be reviewed." /><div class="tool-list">{service.tools.map(tool => <span>{tool}</span>)}</div></div><div class="step-list">{service.process.map((step,index) => <div class="step-item"><div><h3>{['Discover','Plan','Implement','Test','Handover'][index] ?? 'Next step'}</h3><p>{step}</p></div></div>)}</div></div></section>
+  <section class="section"><div class="site-container" style="max-width:850px"><SectionHeading eyebrow="Common questions" title="A few things businesses often ask." text="If your requirements are more specific, include them in your project enquiry and we can discuss the details." /><div class="faq-list">{service.faqs.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></div></section>
+  <section class="section section-tight"><div class="site-container"><div class="cta-panel"><div class="cta-panel-copy"><span class="eyebrow"><i></i> Take the next step</span><h2>Let’s discuss what this could look like for your business.</h2><p>Tell us about your process, the tools you use and the improvement you want to make.</p></div><a class="button" href="/contact/">Start a Project <Icon name="arrow" size={16} /></a></div></div></section>
+</BaseLayout>

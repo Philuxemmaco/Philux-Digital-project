@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+const { service, compact = false } = Astro.props as { service: Service; compact?: boolean };
+---
+<article class:list={['service-card', compact && 'service-card-compact']}>
+  <div class="card-topline"><span class="icon-shell"><Icon name={service.icon} size={24} /></span><span class="card-index">{service.category}</span></div>
+  <h3>{service.title}</h3>
+  <p>{service.summary}</p>
+  <a class="text-link" href={`/services/${service.slug}/`}>Explore service <Icon name="arrow" size={16} /></a>
+</article>

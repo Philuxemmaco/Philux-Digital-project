@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+const { activePath = '/' } = Astro.props as { activePath?: string };
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Our Work', href: '/our-work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Contact', href: '/contact/' }
+];
+const isActive = (href: string) => href === '/' ? activePath === '/' : activePath.startsWith(href);
+---
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="topline">
+  <div class="site-container topline-inner">
+    <span><span class="status-dot"></span> Digital solutions for businesses in Nigeria and beyond</span>
+    <a href="https://ng.linkedin.com/in/philuxdigital" target="_blank" rel="noopener noreferrer" aria-label="Visit PHILUX DIGITAL on LinkedIn">Connect on LinkedIn <Icon name="arrow" size={13} /></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="site-container header-inner">
+    <a class="brand" href="/" aria-label="PHILUX DIGITAL home">
+      <img src="/images/philux-mark.webp" alt="" width="45" height="45" />
+      <span class="brand-copy"><strong>PHILUX<span> DIGITAL</span></strong><small>Digital Solutions Agency</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {links.map((link) => <a href={link.href} class:list={{ active: isActive(link.href) }}>{link.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="button button-primary button-small header-cta" href="/contact/">Start a Project <Icon name="arrow" size={15} /></a>
+      <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
+        <Icon name="menu" size={23} />
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-navigation" data-mobile-nav hidden>
+    <div class="site-container mobile-nav-inner">
+      {links.map((link) => <a href={link.href} class:list={{ active: isActive(link.href) }}>{link.label}</a>)}
+      <a class="button button-primary" href="/contact/">Start a Project <Icon name="arrow" size={15} /></a>
+    </div>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  toggle?.addEventListener('click', () => {
+    if (!mobileNav) return;
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isExpanded));
+    mobileNav.hidden = isExpanded;
+    toggle.setAttribute('aria-label', isExpanded ? 'Open navigation' : 'Close navigation');
+    const icon = toggle.querySelector('svg');
+    if (icon) icon.innerHTML = isExpanded
+      ? '<path d="M4 7h16M4 12h16M4 17h16" />'
+      : '<path d="m6 6 12 12M18 6 6 18" />';
+  });
+  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    if (mobileNav && toggle) {
+      mobileNav.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+    }
+  }));
+</script>

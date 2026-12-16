@@ -1,0 +1,8 @@
+---
+const { eyebrow, title, text, centered = false } = Astro.props as { eyebrow: string; title: string; text?: string; centered?: boolean };
+---
+<div class:list={['section-heading', centered && 'section-heading-centered']}>
+  <span class="eyebrow"><i></i>{eyebrow}</span>
+  <h2>{title}</h2>
+  {text && <p>{text}</p>}
+</div>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
+import { projects } from '../../data/projects';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Selected Digital Projects by PHILUX DIGITAL',
+  description: 'Automation builds, workflow demonstrations and website projects by PHILUX DIGITAL.',
+  url: 'https://philuxdigital.com/our-work/',
+  mainEntity: { '@type': 'ItemList', itemListElement: projects.map((project, i) => ({ '@type': 'ListItem', position: i + 1, name: project.title, url: `https://philuxdigital.com/our-work/#${project.slug}` })) }
+};
+---
+<BaseLayout title="Selected Digital Projects | PHILUX DIGITAL" description="Explore selected workflow automation builds, AI agent demonstrations, CRM-related processes and digital website projects developed by PHILUX DIGITAL." schema={schema}>
+  <section class="page-hero"><div class="site-container page-hero-inner"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Our Work</span></nav><span class="eyebrow"><i></i> Selected projects</span><h1>Work that shows how ideas become usable systems.</h1><p>Explore selected automation builds, workflow demonstrations and digital projects. Each example explains the challenge, approach, tools and what the implementation demonstrates.</p></div></section>
+  <section class="section"><div class="site-container"><div class="feature-band" style="margin-bottom:35px"><div><span class="eyebrow"><i></i> A note on our work</span><h3>Clear project context. No inflated results.</h3><p>Some items are independent portfolio builds and demonstrations rather than commissioned client engagements. We identify them accordingly and describe the functionality delivered without claiming unverified commercial results.</p></div><div class="feature-list"><div class="feature-item"><span><Icon name="check" size={16} /></span><div><strong>Problem-led</strong><small>What the workflow or digital experience was designed to address.</small></div></div><div class="feature-item"><span><Icon name="check" size={16} /></span><div><strong>Implementation detail</strong><small>What was configured, connected or developed.</small></div></div><div class="feature-item"><span><Icon name="check" size={16} /></span><div><strong>Technology stack</strong><small>The platforms and integrations used in the build.</small></div></div><div class="feature-item"><span><Icon name="check" size={16} /></span><div><strong>Honest outcomes</strong><small>Functional outcomes instead of invented performance figures.</small></div></div></div></div><div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div></div></section>
+  <section class="section section-white"><div class="site-container"><SectionHeading eyebrow="Project details" title="Explore the thinking behind each build." text="The project notes below explain the challenge, implementation approach and scope boundaries." />
+    {projects.map(project => <article class="project-detail" id={project.slug}><div class="project-detail-grid"><div><span class="project-label">{project.label}</span><h3>{project.title}</h3><p>{project.summary}</p><div class="project-tools">{project.tools.map(tool => <span>{tool}</span>)}</div></div><div><h4>Problem context</h4><p>{project.problem}</p><h4>Implementation approach</h4><ul>{project.approach.map(item => <li>{item}</li>)}</ul><h4>What the build demonstrates</h4><p>{project.outcome}</p><p class="project-note">{project.note}</p></div></div></article>)}
+    <div class="center-action"><a class="button button-primary" href="https://philux-portfolio.lovable.app/" target="_blank" rel="noopener noreferrer">Explore the full portfolio <Icon name="arrow" size={15} /></a></div>
+  </div></section>
+  <section class="section section-tight"><div class="site-container"><div class="cta-panel"><div class="cta-panel-copy"><span class="eyebrow"><i></i> Have a similar challenge?</span><h2>Let’s map out a practical solution.</h2><p>Share the process, system or website you want to improve. We’ll review the requirements and discuss a suitable scope.</p></div><a class="button" href="/contact/">Start a Project <Icon name="arrow" size={16} /></a></div></div></section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/Icon.astro';
+import { articles } from '../../data/articles';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'PHILUX DIGITAL Insights',
+  description: 'Practical articles about workflow automation, CRM systems, AI assistants and website development.',
+  url: 'https://philuxdigital.com/insights/',
+  publisher: { '@id': 'https://philuxdigital.com/#organization' }
+};
+---
+<BaseLayout title="Business Technology Insights | PHILUX DIGITAL" description="Read practical guides from PHILUX DIGITAL on workflow automation, CRM implementation, AI agents and business website development." schema={schema}>
+  <section class="page-hero"><div class="site-container page-hero-inner"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Insights</span></nav><span class="eyebrow"><i></i> Ideas & practical guides</span><h1>Useful thinking for smarter digital operations.</h1><p>Explore practical guidance on automation, customer systems, AI assistants and business websites. Our aim is to explain the concepts in a way that helps you make better decisions about technology.</p></div></section>
+  <section class="section"><div class="site-container"><SectionHeading eyebrow="From the PHILUX DIGITAL desk" title="Guides for making technology work in the real world." text="These articles focus on planning, implementation and the questions businesses should consider before adopting a new tool or workflow." /><div class="article-grid">{articles.map(article => <article class="article-card"><div class="article-meta"><span class="article-category">{article.category}</span><span>·</span><span>{article.readingTime}</span></div><h2>{article.title}</h2><p>{article.description}</p><a class="text-link" href={`/insights/${article.slug}/`}>Read article <Icon name="arrow" size={16} /></a></article>)}</div></div></section>
+  <section class="section section-tight"><div class="site-container"><div class="cta-panel"><div class="cta-panel-copy"><span class="eyebrow"><i></i> Need help applying an idea?</span><h2>Turn the right insight into a working solution.</h2><p>Tell us what you are trying to improve and we can discuss the practical requirements.</p></div><a class="button" href="/contact/">Start a Project <Icon name="arrow" size={15} /></a></div></div></section>
+</BaseLayout>
