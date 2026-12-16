@@ -1,0 +1,52 @@
+name: Build PHILUX DIGITAL cPanel package
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/cpanel-production-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build static website
+        run: npm run build
+
+      - name: Validate production output
+        run: |
+          test -f dist/index.html
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -d dist/images
+          echo "Production output checks passed."
+          find dist -type f | sort
+
+      - name: Create cPanel upload ZIP
+        run: |
+          cd dist
+          zip -r ../PHILUX_DIGITAL_cPanel_Production.zip .
+
+      - name: Upload cPanel package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PHILUX_DIGITAL_cPanel_Production
+          path: PHILUX_DIGITAL_cPanel_Production.zip
+          if-no-files-found: error
+          retention-days: 7
